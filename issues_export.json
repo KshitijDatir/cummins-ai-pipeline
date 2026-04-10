@@ -1,0 +1,480 @@
+[
+    {
+        "_id": "INC-TRACKTEST2",
+        "incident_id": "INC-TRACKTEST2",
+        "target_repo": "k8s",
+        "status": "resolved",
+        "is_dos_attack": false,
+        "attacker_ips": [],
+        "anomaly_type": "health_check_failure",
+        "raw_log_summary": "CHAOS: Health check set to fail",
+        "pr_url": "https://github.com/test/pr/1",
+        "attempt_count": 1,
+        "created_at": {
+            "$date": "2026-04-10T10:13:53.770Z"
+        },
+        "updated_at": {
+            "$date": "2026-04-10T10:13:53.892Z"
+        },
+        "resolved_at": {
+            "$date": "2026-04-10T10:13:53.881Z"
+        },
+        "timeline": [
+            {
+                "step": "Incident Created",
+                "description": "Incident INC-TRACKTEST2 ingested by triage gateway. Target repo: k8s. DoS flag: False.",
+                "status": "ok",
+                "timestamp": {
+                    "$date": "2026-04-10T10:13:53.770Z"
+                },
+                "duration_ms": 0,
+                "data": {}
+            },
+            {
+                "step": "Assess_Threat_Level",
+                "description": "No DoS detected",
+                "status": "ok",
+                "timestamp": {
+                    "$date": "2026-04-10T10:13:53.782Z"
+                },
+                "duration_ms": 5,
+                "data": {}
+            },
+            {
+                "step": "Draft_Aider_Prompt",
+                "description": "Claude generated prompt",
+                "status": "ok",
+                "timestamp": {
+                    "$date": "2026-04-10T10:13:53.793Z"
+                },
+                "duration_ms": 1200,
+                "data": {
+                    "anomaly": "health_check_failure"
+                }
+            },
+            {
+                "step": "Execute_Aider_Worker",
+                "description": "PR opened: https://github.com/test/pr/1",
+                "status": "ok",
+                "timestamp": {
+                    "$date": "2026-04-10T10:13:53.846Z"
+                },
+                "duration_ms": 8000,
+                "data": {
+                    "pr_url": "https://github.com/test/pr/1"
+                }
+            },
+            {
+                "step": "Evaluate_Work",
+                "description": "CI passed",
+                "status": "ok",
+                "timestamp": {
+                    "$date": "2026-04-10T10:13:53.858Z"
+                },
+                "duration_ms": 10,
+                "data": {}
+            },
+            {
+                "step": "Finalize_PR",
+                "description": "Incident resolved",
+                "status": "ok",
+                "timestamp": {
+                    "$date": "2026-04-10T10:13:53.892Z"
+                },
+                "duration_ms": 0,
+                "data": {}
+            }
+        ]
+    },
+    {
+        "_id": "INC-E2E-FULL",
+        "incident_id": "INC-E2E-FULL",
+        "target_repo": "k8s",
+        "status": "resolved",
+        "is_dos_attack": false,
+        "attacker_ips": [],
+        "anomaly_type": "health_check_failure",
+        "raw_log_summary": "\ud83d\udea8 CHAOS: Health check set to fail. Pod cummins-backend is CrashLoopBackOff.",
+        "pr_url": null,
+        "attempt_count": 1,
+        "created_at": {
+            "$date": "2026-04-10T11:41:44.697Z"
+        },
+        "updated_at": {
+            "$date": "2026-04-10T11:42:15.211Z"
+        },
+        "resolved_at": {
+            "$date": "2026-04-10T11:42:15.211Z"
+        },
+        "timeline": [
+            {
+                "step": "Incident Created",
+                "description": "Incident INC-E2E-FULL ingested by triage gateway. Target repo: k8s. DoS flag: False.",
+                "status": "ok",
+                "timestamp": {
+                    "$date": "2026-04-10T11:41:44.697Z"
+                },
+                "duration_ms": 0,
+                "data": {}
+            },
+            {
+                "step": "Assess_Threat_Level",
+                "description": "DoS circuit breaker checked. is_dos_attack=False. \u2705 No attack detected \u2014 proceeding to normal remediation.",
+                "status": "ok",
+                "timestamp": {
+                    "$date": "2026-04-10T11:41:44.745Z"
+                },
+                "duration_ms": 0,
+                "data": {
+                    "is_dos_attack": false,
+                    "attacker_ips": []
+                }
+            },
+            {
+                "step": "Draft_Aider_Prompt",
+                "description": "AI Manager (Claude Sonnet) analysed logs on attempt 1/3. Anomaly: health_check_failure \u2014 Health check endpoint is failing causing pod restarts. LLM generated a valid JSON fix prompt. Prompt length: 587 chars.",
+                "status": "ok",
+                "timestamp": {
+                    "$date": "2026-04-10T11:41:48.326Z"
+                },
+                "duration_ms": 3568,
+                "data": {
+                    "anomaly_type": "health_check_failure",
+                    "attempt": 1,
+                    "used_llm": true,
+                    "prompt_length": 587
+                }
+            },
+            {
+                "step": "Execute_Aider_Worker",
+                "description": "K8S worker completed successfully. Output length: 254 chars.",
+                "status": "ok",
+                "timestamp": {
+                    "$date": "2026-04-10T11:42:15.160Z"
+                },
+                "duration_ms": 26793,
+                "data": {
+                    "worker_ok": true,
+                    "target_repo": "k8s",
+                    "endpoint": "https://sufferer-neurosis-datebook.ngrok-free.dev/k8s-worker",
+                    "files": [
+                        "deployment.yaml"
+                    ],
+                    "pr_url": "",
+                    "output_preview": "{\"status\":\"success\",\"logs\":[\"\ud83e\udd16 K8s Worker is modifying manifests in Cummins-Software-hackathon-k8s...\",\"\ud83d\udce6 Changes detected in Cummins-Software-hackathon-k8s. Pushing to main...\",\"\u2705 Successfully pushed Cummins-Software-hackathon-k8s directly to 'main'.\"]}"
+                }
+            },
+            {
+                "step": "Evaluate_Work",
+                "description": "\u2705 CI passed on attempt 1/3. No failure keywords found in test log. Incident marked resolved.",
+                "status": "ok",
+                "timestamp": {
+                    "$date": "2026-04-10T11:42:15.176Z"
+                },
+                "duration_ms": 0,
+                "data": {
+                    "attempt": 1,
+                    "has_failure": false,
+                    "new_status": "resolved",
+                    "test_preview": "All tests passed"
+                }
+            },
+            {
+                "step": "Finalize_PR",
+                "description": "\ud83c\udf89 Incident fully resolved after 1 attempt(s). Aider worker committed the fix (PR URL not captured in output).",
+                "status": "ok",
+                "timestamp": {
+                    "$date": "2026-04-10T11:42:15.201Z"
+                },
+                "duration_ms": 0,
+                "data": {
+                    "attempt_count": 1,
+                    "pr_url": ""
+                }
+            }
+        ]
+    },
+    {
+        "_id": "INC-E2E-OOM",
+        "incident_id": "INC-E2E-OOM",
+        "target_repo": "k8s",
+        "status": "resolved",
+        "is_dos_attack": false,
+        "attacker_ips": [],
+        "anomaly_type": "oom_killed",
+        "raw_log_summary": "Pod cummins-backend-55b596c449-xyz got OOMKilled with exit code 137. Memory limit exceeded.",
+        "pr_url": null,
+        "attempt_count": 1,
+        "created_at": {
+            "$date": "2026-04-10T11:45:42.683Z"
+        },
+        "updated_at": {
+            "$date": "2026-04-10T11:45:58.226Z"
+        },
+        "resolved_at": {
+            "$date": "2026-04-10T11:45:58.226Z"
+        },
+        "timeline": [
+            {
+                "step": "Incident Created",
+                "description": "Incident INC-E2E-OOM ingested by triage gateway. Target repo: k8s. DoS flag: False.",
+                "status": "ok",
+                "timestamp": {
+                    "$date": "2026-04-10T11:45:42.683Z"
+                },
+                "duration_ms": 0,
+                "data": {}
+            },
+            {
+                "step": "Assess_Threat_Level",
+                "description": "DoS circuit breaker checked. is_dos_attack=False. \u2705 No attack detected \u2014 proceeding to normal remediation.",
+                "status": "ok",
+                "timestamp": {
+                    "$date": "2026-04-10T11:45:42.720Z"
+                },
+                "duration_ms": 0,
+                "data": {
+                    "is_dos_attack": false,
+                    "attacker_ips": []
+                }
+            },
+            {
+                "step": "Draft_Aider_Prompt",
+                "description": "AI Manager (Claude Sonnet) analysed logs on attempt 1/3. Anomaly: oom_killed \u2014 Pod was killed due to Out-Of-Memory. LLM generated a valid JSON fix prompt. Prompt length: 619 chars.",
+                "status": "ok",
+                "timestamp": {
+                    "$date": "2026-04-10T11:45:46.636Z"
+                },
+                "duration_ms": 3902,
+                "data": {
+                    "anomaly_type": "oom_killed",
+                    "attempt": 1,
+                    "used_llm": true,
+                    "prompt_length": 619
+                }
+            },
+            {
+                "step": "Execute_Aider_Worker",
+                "description": "K8S worker completed successfully. Output length: 163 chars.",
+                "status": "ok",
+                "timestamp": {
+                    "$date": "2026-04-10T11:45:58.187Z"
+                },
+                "duration_ms": 11527,
+                "data": {
+                    "worker_ok": true,
+                    "target_repo": "k8s",
+                    "endpoint": "https://sufferer-neurosis-datebook.ngrok-free.dev/k8s-worker",
+                    "files": [
+                        "deployment.yaml"
+                    ],
+                    "pr_url": "",
+                    "output_preview": "{\"status\":\"success\",\"logs\":[\"\ud83e\udd16 K8s Worker is modifying manifests in Cummins-Software-hackathon-k8s...\",\"\u2139\ufe0f No changes needed for Cummins-Software-hackathon-k8s.\"]}"
+                }
+            },
+            {
+                "step": "Evaluate_Work",
+                "description": "\u2705 CI passed on attempt 1/3. No failure keywords found in test log. Incident marked resolved.",
+                "status": "ok",
+                "timestamp": {
+                    "$date": "2026-04-10T11:45:58.197Z"
+                },
+                "duration_ms": 0,
+                "data": {
+                    "attempt": 1,
+                    "has_failure": false,
+                    "new_status": "resolved",
+                    "test_preview": "All tests passed"
+                }
+            },
+            {
+                "step": "Finalize_PR",
+                "description": "\ud83c\udf89 Incident fully resolved after 1 attempt(s). Aider worker committed the fix (PR URL not captured in output).",
+                "status": "ok",
+                "timestamp": {
+                    "$date": "2026-04-10T11:45:58.217Z"
+                },
+                "duration_ms": 0,
+                "data": {
+                    "attempt_count": 1,
+                    "pr_url": ""
+                }
+            }
+        ]
+    },
+    {
+        "_id": "INC-E2E-SCALE",
+        "incident_id": "INC-E2E-SCALE",
+        "target_repo": "k8s",
+        "status": "resolved",
+        "is_dos_attack": false,
+        "attacker_ips": [],
+        "anomaly_type": "scale_down",
+        "raw_log_summary": "[METRICS] Traffic reduced significantly over the last 12 hours. Average CPU utilization is below 10%.",
+        "pr_url": null,
+        "attempt_count": 1,
+        "created_at": {
+            "$date": "2026-04-10T11:48:52.277Z"
+        },
+        "updated_at": {
+            "$date": "2026-04-10T11:49:02.591Z"
+        },
+        "resolved_at": {
+            "$date": "2026-04-10T11:49:02.591Z"
+        },
+        "timeline": [
+            {
+                "step": "Incident Created",
+                "description": "Incident INC-E2E-SCALE ingested by triage gateway. Target repo: k8s. DoS flag: False.",
+                "status": "ok",
+                "timestamp": {
+                    "$date": "2026-04-10T11:48:52.277Z"
+                },
+                "duration_ms": 0,
+                "data": {}
+            },
+            {
+                "step": "Assess_Threat_Level",
+                "description": "DoS circuit breaker checked. is_dos_attack=False. \u2705 No attack detected \u2014 proceeding to normal remediation.",
+                "status": "ok",
+                "timestamp": {
+                    "$date": "2026-04-10T11:48:52.318Z"
+                },
+                "duration_ms": 0,
+                "data": {
+                    "is_dos_attack": false,
+                    "attacker_ips": []
+                }
+            },
+            {
+                "step": "Draft_Aider_Prompt",
+                "description": "AI Manager (Claude Sonnet) analysed logs on attempt 1/3. Anomaly: scale_down \u2014 Traffic/resource requirements have decreased significantly, leading to underutilization.. LLM generated a valid JSON fix prompt. Prompt length: 491 chars.",
+                "status": "ok",
+                "timestamp": {
+                    "$date": "2026-04-10T11:48:55.562Z"
+                },
+                "duration_ms": 3233,
+                "data": {
+                    "anomaly_type": "scale_down",
+                    "attempt": 1,
+                    "used_llm": true,
+                    "prompt_length": 491
+                }
+            },
+            {
+                "step": "Execute_Aider_Worker",
+                "description": "K8S worker completed successfully. Output length: 254 chars.",
+                "status": "ok",
+                "timestamp": {
+                    "$date": "2026-04-10T11:49:02.535Z"
+                },
+                "duration_ms": 6951,
+                "data": {
+                    "worker_ok": true,
+                    "target_repo": "k8s",
+                    "endpoint": "https://sufferer-neurosis-datebook.ngrok-free.dev/k8s-worker",
+                    "files": [
+                        "deployment.yaml"
+                    ],
+                    "pr_url": "",
+                    "output_preview": "{\"status\":\"success\",\"logs\":[\"\ud83e\udd16 K8s Worker is modifying manifests in Cummins-Software-hackathon-k8s...\",\"\ud83d\udce6 Changes detected in Cummins-Software-hackathon-k8s. Pushing to main...\",\"\u2705 Successfully pushed Cummins-Software-hackathon-k8s directly to 'main'.\"]}"
+                }
+            },
+            {
+                "step": "Evaluate_Work",
+                "description": "\u2705 CI passed on attempt 1/3. No failure keywords found in test log. Incident marked resolved.",
+                "status": "ok",
+                "timestamp": {
+                    "$date": "2026-04-10T11:49:02.554Z"
+                },
+                "duration_ms": 0,
+                "data": {
+                    "attempt": 1,
+                    "has_failure": false,
+                    "new_status": "resolved",
+                    "test_preview": "All tests passed"
+                }
+            },
+            {
+                "step": "Finalize_PR",
+                "description": "\ud83c\udf89 Incident fully resolved after 1 attempt(s). Aider worker committed the fix (PR URL not captured in output).",
+                "status": "ok",
+                "timestamp": {
+                    "$date": "2026-04-10T11:49:02.581Z"
+                },
+                "duration_ms": 0,
+                "data": {
+                    "attempt_count": 1,
+                    "pr_url": ""
+                }
+            }
+        ]
+    },
+    {
+        "_id": "INC-E2E-DOS",
+        "incident_id": "INC-E2E-DOS",
+        "target_repo": "app",
+        "status": "dos_blocked",
+        "is_dos_attack": true,
+        "attacker_ips": [
+            "192.168.1.100",
+            "192.168.1.101"
+        ],
+        "anomaly_type": null,
+        "raw_log_summary": "[SECURITY] Peak traffic spike detected. 50,000 requests per second originating from a single subnet, crashing the backend.",
+        "pr_url": null,
+        "attempt_count": 0,
+        "created_at": {
+            "$date": "2026-04-10T11:53:03.673Z"
+        },
+        "updated_at": {
+            "$date": "2026-04-10T11:53:04.275Z"
+        },
+        "resolved_at": {
+            "$date": "2026-04-10T11:53:04.275Z"
+        },
+        "timeline": [
+            {
+                "step": "Incident Created",
+                "description": "Incident INC-E2E-DOS ingested by triage gateway. Target repo: app. DoS flag: True.",
+                "status": "ok",
+                "timestamp": {
+                    "$date": "2026-04-10T11:53:03.673Z"
+                },
+                "duration_ms": 0,
+                "data": {}
+            },
+            {
+                "step": "Assess_Threat_Level",
+                "description": "DoS circuit breaker checked. is_dos_attack=True. \u26a0\ufe0f  Attack flag is SET \u2014 routing to DoS halt.",
+                "status": "warn",
+                "timestamp": {
+                    "$date": "2026-04-10T11:53:03.734Z"
+                },
+                "duration_ms": 0,
+                "data": {
+                    "is_dos_attack": true,
+                    "attacker_ips": [
+                        "192.168.1.100",
+                        "192.168.1.101"
+                    ]
+                }
+            },
+            {
+                "step": "Trigger_DoS_Placeholder",
+                "description": "\ud83d\udea8 Pipeline HALTED by DoS circuit breaker. Attacker IPs logged: ['192.168.1.100', '192.168.1.101']. Future: trigger AWS WAF / K8s NetworkPolicy to block these IPs.",
+                "status": "warn",
+                "timestamp": {
+                    "$date": "2026-04-10T11:53:03.762Z"
+                },
+                "duration_ms": 0,
+                "data": {
+                    "attacker_ips": [
+                        "192.168.1.100",
+                        "192.168.1.101"
+                    ]
+                }
+            }
+        ]
+    }
+]
