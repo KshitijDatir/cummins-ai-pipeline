@@ -33,9 +33,9 @@ class IncidentState(TypedDict):
     # ── Aider Worker response ────────────────────────────────────────────────
     aider_output: str                      # Stdout / PR URL from worker
 
-    # ── Evaluation / CI loop ─────────────────────────────────────────────────
+    # ── Evaluation / CI ──────────────────────────────────────────────────────
     test_results: str                      # Raw CI logs fed back into graph
-    attempt_count: int                     # Retries so far (max 3)
+    attempt_count: int                     # Number of AI attempts (single-shot)
 
     # ── Lifecycle ────────────────────────────────────────────────────────────
     status: Literal[
@@ -43,6 +43,7 @@ class IncidentState(TypedDict):
         "in_progress",
         "resolved",
         "dos_blocked",
+        "sde_handoff",
         "escalated",
     ]
     error_message: Optional[str]           # populated on unexpected failures

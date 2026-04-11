@@ -9,25 +9,33 @@ Graph topology:
                          └──────────┬───────────┘
                                     │
                      ┌──────────────▼──────────────┐
-                     │       dos_router            │
+                      │       dos_router            │
                      └──────┬──────────────┬───────┘
                is_dos=True  │              │  is_dos=False
                              ▼              ▼
-              Trigger_DoS_Placeholder   Draft_Aider_Prompt
-                             │              │
-                            END             ▼
+               Trigger_DoS_Placeholder   Assess_Feasibility
+                              │              │
+                             END         feasibility_router
+                                          │             │
+                                      solvable      not_solvable
+                                          │             │
+                                          ▼             ▼
+                                   Draft_Aider_Prompt  Handoff_To_SDE
+                                          │             │
+                                          ▼            END
                                    Execute_Aider_Worker
-                                           │
-                                           ▼
+                                          │
+                                          ▼
                                      Evaluate_Work
-                                           │
-                          ┌────────────────┼────────────────┐
-                     resolved         retry loop         escalated
-                          │        (back to Draft)           │
-                          ▼                                   ▼
-                     Finalize_PR                          Escalate
-                          │                                   │
-                         END                                 END
+                                          │
+                                   evaluation_router
+                                      │            │
+                                   resolved      handoff
+                                      │            │
+                                      ▼            ▼
+                                 Finalize_PR   Handoff_To_SDE
+                                      │
+                                     END
 """
 
 import logging
@@ -38,17 +46,16 @@ from langgraph.graph import StateGraph, END
 from graph_state import IncidentState
 from nodes import (
     assess_threat_level,
+    assess_feasibility,
     trigger_dos_placeholder,
     draft_aider_prompt,
     execute_aider_worker,
     evaluate_work,
     finalize_pr,
-    escalate,
+    handoff_to_sde,
 )
 
 logger = logging.getLogger(__name__)
-
-MAX_ATTEMPTS = 3
 
 # ---------------------------------------------------------------------------
 # Routing functions
@@ -61,14 +68,19 @@ def dos_router(state: IncidentState) -> Literal["dos", "normal"]:
 
 def evaluation_router(
     state: IncidentState,
-) -> Literal["resolved", "retry", "escalated"]:
-    """Route after Evaluate_Work based on status and attempt count."""
+) -> Literal["resolved", "handoff"]:
+    """Route after Evaluate_Work with no retry loop."""
     status = state.get("status")
     if status == "resolved":
         return "resolved"
-    if status == "escalated" or state.get("attempt_count", 0) >= MAX_ATTEMPTS:
-        return "escalated"
-    return "retry"
+    return "handoff"
+
+
+def feasibility_router(
+    state: IncidentState,
+) -> Literal["solvable", "not_solvable"]:
+    """Route based on feasibility assessment result."""
+    return "not_solvable" if state.get("status") == "sde_handoff" else "solvable"
 
 
 # ---------------------------------------------------------------------------
@@ -80,12 +92,13 @@ def build_graph() -> StateGraph:
 
     # --- Register nodes ---
     graph.add_node("Assess_Threat_Level",      assess_threat_level)
+    graph.add_node("Assess_Feasibility",       assess_feasibility)
     graph.add_node("Trigger_DoS_Placeholder",  trigger_dos_placeholder)
     graph.add_node("Draft_Aider_Prompt",        draft_aider_prompt)
     graph.add_node("Execute_Aider_Worker",      execute_aider_worker)
     graph.add_node("Evaluate_Work",             evaluate_work)
     graph.add_node("Finalize_PR",               finalize_pr)
-    graph.add_node("Escalate",                  escalate)
+    graph.add_node("Handoff_To_SDE",            handoff_to_sde)
 
     # --- Entry point ---
     graph.set_entry_point("Assess_Threat_Level")
@@ -96,12 +109,22 @@ def build_graph() -> StateGraph:
         dos_router,
         {
             "dos":    "Trigger_DoS_Placeholder",
-            "normal": "Draft_Aider_Prompt",
+            "normal": "Assess_Feasibility",
         },
     )
 
     # --- DoS halt → END ---
     graph.add_edge("Trigger_DoS_Placeholder", END)
+
+    # --- Feasibility gate ---
+    graph.add_conditional_edges(
+        "Assess_Feasibility",
+        feasibility_router,
+        {
+            "solvable": "Draft_Aider_Prompt",
+            "not_solvable": "Handoff_To_SDE",
+        },
+    )
 
     # --- Normal remediation chain ---
     graph.add_edge("Draft_Aider_Prompt",   "Execute_Aider_Worker")
@@ -113,14 +136,13 @@ def build_graph() -> StateGraph:
         evaluation_router,
         {
             "resolved":  "Finalize_PR",
-            "retry":     "Draft_Aider_Prompt",   # loop back, re-draft with context
-            "escalated": "Escalate",
+            "handoff":   "Handoff_To_SDE",
         },
     )
 
     # --- Terminal nodes ---
     graph.add_edge("Finalize_PR", END)
-    graph.add_edge("Escalate",    END)
+    graph.add_edge("Handoff_To_SDE", END)
 
     return graph.compile()
 

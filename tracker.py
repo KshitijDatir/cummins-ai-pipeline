@@ -1,3 +1,5 @@
+
+
 """
 tracker.py
 ----------
@@ -11,7 +13,7 @@ MongoDB Document Schema (collection: `issues`):
     "incident_id":   "INC-ABC123",
     "target_repo":   "k8s" | "app",
     "status":        "pending" | "in_progress" | "resolved" |
-                     "dos_blocked" | "escalated",
+                     "dos_blocked" | "sde_handoff" | "escalated",
     "is_dos_attack": false,
     "attacker_ips":  [],
     "anomaly_type":  "health_check_failure",
@@ -228,7 +230,7 @@ class IssueTracker:
             fields["attempt_count"] = attempt_count
         if pr_url        is not None:
             fields["pr_url"]        = pr_url
-        if status in ("resolved", "dos_blocked", "escalated"):
+        if status in ("resolved", "dos_blocked", "sde_handoff", "escalated"):
             fields["resolved_at"] = _now()
 
         try:
